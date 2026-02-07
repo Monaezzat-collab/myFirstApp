@@ -1,0 +1,62 @@
+
+.navbar {
+    background-color: transparent;
+    padding: 1.5rem 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.logo-icon i {
+    transform: rotate(-15deg);
+    color: #ffffff;
+}
+
+.tagline {
+    font-size: 0.75rem;
+    color: #ff6b35;
+    font-weight: 400;
+}
+
+.nav-link {
+    color: #cccccc !important;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #ff6b35 !important;
+}
+
+.btn-start-reading {
+    background-color: #ff6b35;
+    color: #ffffff;
+    border-radius: 30px;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-start-reading:hover {
+    background-color: #f7931e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+}
+
+.search-icon {
+    color: #cccccc;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.search-icon:hover {
+    color: #ff6b35;
+}

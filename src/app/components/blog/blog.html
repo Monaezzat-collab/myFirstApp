@@ -1,0 +1,142 @@
+<section class="blog-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header text-center mb-5">
+      <span class="page-title">مدونتنا</span>
+      <h2 class="page-subtitle">
+        استكشف مقالاتنا اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+      </h2>
+    </div>
+
+    <!-- Search & Filters Section -->
+    <div class="filters-section mb-5">
+      <div class="row align-items-center">
+        <!-- Search Box -->
+        <div class="col-lg-6 mb-3 mb-lg-0">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (input)="onSearch()"
+              placeholder="ابحث عن مقالة..."
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <!-- View Toggle -->
+        <div class="col-lg-6 text-end">
+          <div class="view-toggle">
+            <button
+              [class.active]="viewMode === 'grid'"
+              (click)="toggleView('grid')"
+              class="view-btn"
+            >
+              <i class="fas fa-th"></i>
+            </button>
+            <button
+              [class.active]="viewMode === 'list'"
+              (click)="toggleView('list')"
+              class="view-btn"
+            >
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Filter -->
+      <div class="categories-filter mt-4">
+        @for (category of categories; track category.name) {
+          <button
+            [class.active]="selectedCategory === category.name"
+            (click)="filterByCategory(category.name)"
+            class="category-filter-btn"
+          >
+            {{ category.name }}
+            <span class="count">({{ category.count }})</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Results Info -->
+    <div class="results-info mb-4">
+      <p class="text-muted">عرض {{ paginatedPosts.length }} من {{ filteredPosts.length }} مقالة</p>
+    </div>
+
+    <!-- Posts Grid/List -->
+    <div [class]="viewMode === 'grid' ? 'posts-grid' : 'posts-list'">
+      @for (post of paginatedPosts; track post.id) {
+        <div class="post-card">
+          <div class="post-image">
+            <span class="category-badge-small">{{ post.category }}</span>
+            <img [src]="post.image" [alt]="post.title" />
+          </div>
+
+          <div class="post-info">
+            <div class="post-meta">
+              <span><i class="far fa-clock"></i> {{ post.readTime }}</span>
+              <span><i class="far fa-calendar"></i> {{ post.date }}</span>
+            </div>
+
+            <h3 class="post-title">{{ post.title }}</h3>
+            <p class="post-excerpt">{{ post.excerpt }}</p>
+
+            <div class="post-footer">
+              <button class="read-more-btn">
+                <i class="fas fa-arrow-left"></i>
+              </button>
+              <div class="author-mini">
+                <img [src]="post.author.avatar" [alt]="post.author.name" />
+                <div>
+                  <p class="author-name">{{ post.author.name }}</p>
+                  <p class="author-role">{{ post.author.role }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="no-posts">
+          <i class="fas fa-search fa-3x mb-3"></i>
+          <h3>لا توجد مقالات</h3>
+          <p>لم نجد أي مقالات تطابق بحثك</p>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages > 1) {
+      <div class="pagination-wrapper mt-5">
+        <nav aria-label="Page navigation">
+          <ul class="pagination justify-content-center">
+            <!-- Previous Button -->
+            <li [class.disabled]="currentPage === 1" class="page-item">
+              <button (click)="goToPage(currentPage - 1)" class="page-link">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </li>
+
+            <!-- Page Numbers -->
+            @for (page of pageNumbers; track page) {
+              <li [class.active]="currentPage === page" class="page-item">
+                <button (click)="goToPage(page)" class="page-link">
+                  {{ page }}
+                </button>
+              </li>
+            }
+
+            <!-- Next Button -->
+            <li [class.disabled]="currentPage === totalPages" class="page-item">
+              <button (click)="goToPage(currentPage + 1)" class="page-link">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    }
+  </div>
+</section>

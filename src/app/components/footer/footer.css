@@ -1,0 +1,125 @@
+/* Footer Styles */
+footer {
+    background-color: #0d0d0d !important;
+}
+
+/* Newsletter Box */
+.newsletter-box {
+    background-color: #1a1a1a !important;
+}
+
+.newsletter-box h3 {
+    font-size: 1.75rem;
+}
+
+.newsletter-box .form-control {
+    background-color: #0d0d0d !important;
+    border-color: #333 !important;
+    color: #fff !important;
+}
+
+.newsletter-box .form-control:focus {
+    background-color: #0d0d0d !important;
+    border-color: #ff6b35 !important;
+    box-shadow: none;
+    color: #fff !important;
+}
+
+.newsletter-box .form-control::placeholder {
+    color: #666;
+}
+
+.newsletter-box .btn-warning {
+    background-color: #ff6b35 !important;
+    border-color: #ff6b35 !important;
+}
+
+.newsletter-box .btn-warning:hover {
+    background-color: #f7931e !important;
+    border-color: #f7931e !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+}
+
+/* Avatar Overlap */
+.ms-n2 {
+    margin-right: -8px !important;
+}
+
+/* Logo Icon in Footer */
+.logo-icon-footer {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+.logo-icon-footer i {
+    transform: rotate(-15deg);
+}
+
+/* Footer Heading Line */
+.footer-heading-line {
+    position: absolute;
+    bottom: 7px;
+    right: -50px;
+    width: 40px;
+    height: 3px;
+    background-color: #ff6b35;
+}
+
+/* Footer Links */
+footer a {
+    transition: all 0.3s;
+}
+
+footer a:hover {
+    color: #ff6b35 !important;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #999;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.social-icon:hover {
+    background-color: #ff6b35;
+    border-color: #ff6b35;
+    color: white !important;
+    transform: translateY(-3px);
+}
+
+/* Input Group in Footer Column */
+.col-lg-3 .input-group .form-control {
+    background-color: #0d0d0d !important;
+    border-color: #333 !important;
+    color: white !important;
+}
+
+.col-lg-3 .input-group .form-control:focus {
+    background-color: #0d0d0d !important;
+    border-color: #ff6b35 !important;
+    box-shadow: none;
+}
+
+.col-lg-3 .input-group .form-control::placeholder {
+    color: #666;
+}
+
+.col-lg-3 .input-group .btn-warning {
+    background-color: #ff6b35 !important;
+    border-color: #ff6b35 !important;
+}
+
+.col-lg-3 .input-group .btn-warning:hover {
+    background-color: #f7931e !important;
+    border-color: #f7931e !important;
+}
+

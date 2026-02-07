@@ -1,0 +1,296 @@
+<!-- Hero Section -->
+<section
+  class="hero-section d-flex align-items-center justify-content-center text-center position-relative text-white"
+>
+  <div class="container">
+    <div class="welcome-badge d-inline-block px-4 py-2 mb-4">
+      <i class="fa-solid fa-circle" style="color: #ffd43b"></i>
+      <i class="fa-solid fa-circle" style="color: #ffd43b"></i>
+      مرحباً بك في عدسة
+    </div>
+
+    <h1 class="hero-title display-1 fw-bold mb-3">
+      اكتشف <span class="highlight">فن</span><br />
+      التصوير الفوتوغرافي
+    </h1>
+
+    <p class="hero-subtitle fs-5 mb-5 mx-auto">
+      انغمس في أسرار المحترفين وصناائج عملية لتطوير مهاراتك في التصوير
+    </p>
+
+    <div class="cta-buttons d-flex gap-3 justify-content-center align-items-center flex-wrap mb-5">
+      <button class="btn btn-explore px-4 py-3 fs-5 d-inline-flex align-items-center gap-2">
+        استكشف المقالات
+        <i class="fa-solid fa-arrow-left" style="color: #ffd43b"></i>
+      </button>
+      <button class="btn btn-learn-more px-4 py-3 fs-5 d-inline-flex align-items-center gap-2">
+        اعرف المزيد
+<i class="fa-solid fa-arrow-left" style="color: #FFD43B;"></i>   
+      </button>
+    </div>
+
+    <!-- Feature Icons -->
+    <div class="row row-cols-2 row-cols-lg-5 g-5 w-50 m-auto g-4">
+      <div class="col rounded-4 feature-icon-box p-4 me-4">
+        <i class="fa-solid fa-pen fs-2 mb-2"></i>
+        <h3 class="main-text-color fw-bold fs-2">6</h3>
+        <p class="mb-0">كاتب</p>
+      </div>
+      <div class="col rounded-4 feature-icon-box p-4 me-4">
+        <i class="fa-solid fa-folder-open fs-2 mb-2"></i>
+        <h3 class="main-text-color fw-bold fs-2">4</h3>
+
+        <p class="mb-0">تصنيفات</p>
+      </div>
+      <div class="col rounded-4 feature-icon-box p-4 me-4">
+        <i class="fa-solid fa-users fs-2 mb-2"></i>
+        <h3 class="main-text-color fw-bold fs-4">+10ألف</h3>
+        <p class="mb-0">قارئ</p>
+      </div>
+      <div class="col rounded-4 feature-icon-box p-4 me-4">
+        <i class="fa-solid fa-newspaper fs-2 mb-2"></i>
+        <h3 class="main-text-color fw-bold fs-2">+50</h3>
+        <p class="mb-0">مقالة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="explore-section">
+  <div class="container">
+    <div class="text-center text-white">
+      <span class="category-badge">التصنيفات</span>
+      <h1 class="main-title">استكشف حسب الموضوع</h1>
+      <p class="subtitle">اعثر على محتوى مصمم حسب اهتماماتك</p>
+    </div>
+
+    <div class="row row-gap g-4 row-cols-1 explore">
+      <!-- Card 1  -->
+      <div class="col-lg-3 col-md-6">
+        <div class="category-card">
+          <div class="category-icon">
+<i class="fa-solid fa-layer-group" style="color: #FFD43B;"></i>          </div>
+          <h3 class="category-title">تقنيات</h3>
+          <p class="category-count">5 مقالة</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fa-solid fa-mountain"></i>
+          </div>
+          <h3 class="category-title">مناظر طبيعية</h3>
+          <p class="category-count">2 مقالة</p>
+        </div>
+      </div>
+
+      <!-- Card 3-->
+      <div class="col-lg-3 col-md-6">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <h3 class="category-title">بورتريه</h3>
+          <p class="category-count">3 مقالة</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-lg-3 col-md-6">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <h3 class="category-title">إضاءة</h3>
+          <p class="category-count">3 مقالة</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <!-- Card 5 -->
+      <div class="col-lg-3 col-md-6 mx-auto">
+        <div class="category-card">
+          <div class="category-icon">
+            <i class="fa-solid fa-cog"></i>
+          </div>
+          <h3 class="category-title">معدات</h3>
+          <p class="category-count">3 مقالة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Posts -->
+<section class="hero-section text-white">
+  <div class="container">
+    <div class="featured-posts">
+      <div class="top-text">
+        <span class="main-text-color">مميز</span>
+        <h2 class="fs-1 fw-bolder">مقالات مختارة</h2>
+        <p>محتوى منتقى لبدء رحلة تعلمك</p>
+      </div>
+
+      @for (post of posts.slice(0, 3); track post.id) {
+        <div class="featured-card" (click)="navigateToPost(post.slug)">
+          <div class="card-content">
+            <span class="category-badge">{{ post.category }}</span>
+            <span class="read-time"> <i class="fa-regular fa-clock"></i> {{ post.readTime }} </span>
+
+            <h2 class="post-title">{{ post.title }}</h2>
+            <p class="post-excerpt">{{ post.excerpt }}</p>
+
+            <div class="author-section">
+              <a href="#" class="read-more"> اقرأ المقال <i class="fa-solid fa-arrow-left"></i> </a>
+              <div class="author-info">
+                <img [src]="post.author.avatar" [alt]="post.author.name" class="author-avatar" />
+                <div>
+                  <p class="author-name">{{ post.author.name }}</p>
+                  <p class="author-role">{{ post.author.role }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-image">
+            <span class="featured-badge"> <i class="fa-solid fa-star"></i> مميز </span>
+            <img [src]="post.image" [alt]="post.title" />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Latest Posts Section -->
+<section class="latest-posts">
+  <div class="container">
+    <div class="section-header">
+      <h2>أحدث المقالات</h2>
+      <p>محتوى جديد طازج من المطبخة</p>
+      <a href="#" class="view-all"> عرض جميع المقالات <i class="fa-solid fa-arrow-left"></i> </a>
+    </div>
+
+    <div class="posts-grid">
+      @for (post of posts.slice(3, 6); track post.id) {
+        <div class="post-card" (click)="navigateToPost(post.slug)">
+          <div class="post-image">
+            <span class="category-badge-small">{{ post.category }}</span>
+            <img [src]="post.image" [alt]="post.title" />
+          </div>
+
+          <div class="post-info">
+            <div class="post-meta">
+              <span><i class="fa-regular fa-clock"></i> {{ post.readTime }}</span>
+              <span><i class="fa-solid fa-calendar"></i> {{ post.date }}</span>
+            </div>
+
+            <h3 class="post-title">{{ post.title }}</h3>
+            <p class="post-excerpt">{{ post.excerpt }}</p>
+
+            <div class="post-footer">
+              <button class="read-more-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div class="author-mini">
+                <img [src]="post.author.avatar" [alt]="post.author.name" />
+                <div>
+                  <p class="author-name">{{ post.author.name }}</p>
+                  <p class="author-role">{{ post.author.role }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <p class="no-posts">لا توجد مقالات حديثة</p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- last section -->
+<section class="last w-50 m-auto rounded-5">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-12 p-3">
+        <div class="newsletter-box bg-dark border border-secondary rounded-4 p-5">
+          <div class="row align-items-center">
+            <div class="header">
+              <div
+                class="mailIcon p-2 rounded-4 m-auto d-flex justify-content-center align-items-center mb-3"
+              >
+                <i
+                  class="fa-regular fa-envelope fs-1 linear-bg p-1 rounded-2"
+                  style="color: #f6f5f9"
+                ></i>
+              </div>
+              <div class="text text-white mb-5 text-center">
+                <h2 class="mb-3">
+                  اشترك في <span class="main-text-color"> نشرتنا الإخبارية</span>
+                </h2>
+                <p>احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني</p>
+              </div>
+            </div>
+            <div class="col-lg-12">
+              <div class="input-group mb-3">
+                <input
+                  type="email"
+                  class="form-control bg-dark text-light border-secondary py-2 rounded-end-3"
+                  placeholder="أدخل بريدك الإلكتروني"
+                  aria-label="Email"
+                />
+                <button
+                  class="btn btn-warning text-white fw-bold px-5 rounded-start-3 me-3"
+                  type="button"
+                >
+                  اشترك
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="row mt-4 text-center">
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="d-flex align-items-center justify-content-center gap-2">
+                <div class="d-flex">
+                  <img
+                    src="/imgs/avatar-3.jpg"
+                    class="rounded-circle"
+                    width="30"
+                    height="30"
+                    alt="User"
+                  />
+                  <img
+                    src="/imgs/avatar-2.jpg"
+                    class="rounded-circle ms-n2"
+                    width="30"
+                    height="30"
+                    alt="User"
+                  />
+                  <img
+                    src="/imgs/avatar-1 (1).jpg"
+                    class="rounded-circle ms-n2"
+                    width="30"
+                    height="30"
+                    alt="User"
+                  />
+                </div>
+                <span class="text-secondary">انضم لـ 10,000+ مصور</span>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+              <span class="text-secondary">بدون إزعاج</span>
+            </div>
+            <div class="col-md-4">
+              <span class="text-secondary">إلغاء الاشتراك في أي وقت</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

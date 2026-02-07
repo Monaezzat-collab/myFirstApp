@@ -1,0 +1,204 @@
+
+    @if (post) {
+  <div class="blog-details-page">
+    <!-- Hero Section -->
+    <section class="blog-hero" [style.backgroundImage]="'url(' + post.image + ')'">
+      <div class="hero-overlay"></div>
+      
+      <div class="container ">
+        <div class="hero-content text-center">
+          <a routerLink="/blog" class="back-link">
+            <i class="fas fa-arrow-right"></i>
+            العودة للمدونة
+          </a>
+          
+          <div class="post-meta-top">
+            <span class="category-badge">
+              <i class="fas fa-folder"></i>
+              {{ post.category }}
+            </span>
+            <span class="read-time-badge">
+              <i class="far fa-clock"></i>
+              {{ post.readTime }}
+            </span>
+          </div>
+          
+          <h1 class="article-title">{{ post.title }}</h1>
+          
+          <div class="author-card-hero">
+            <img [src]="post.author.avatar" [alt]="post.author.name" />
+            <div class="author-details">
+              <p class="author-name">{{ post.author.name }}</p>
+              <p class="author-role">{{ post.author.role }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="blog-content-section">
+      <div class="container">
+        <div class="content-layout">
+          
+          <!-- Sidebar Right -->
+          <aside class="sidebar-right">
+            <div class="sidebar-widget toc-widget">
+              <h3 class="widget-title">
+                <i class="fas fa-list"></i>
+                محتويات المقالة
+              </h3>
+              <ul class="toc-list">
+                <li><a href="#section-1">التواصل مع الموضوع</a></li>
+                <li><a href="#section-2">اختيار العدسة المناسبة</a></li>
+                <li><a href="#section-3">الإضاءة الطبيعية</a></li>
+                <li><a href="#section-4">التركيز على العيون</a></li>
+                <li><a href="#section-5">الخلفية والتكوين</a></li>
+                <li><a href="#section-6">الخلاصة</a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-widget share-widget">
+              <div class="share-stats">
+                <div class="stat-item">
+                  <i class="fas fa-eye"></i>
+                  <div>
+                    <strong>{{ getRandomViews() }}</strong>
+                    <span>مشاهدة</span>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <i class="far fa-clock"></i>
+                  <div>
+                    <strong>{{ post.readTime }}</strong>
+                    <span>للقراءة</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Article -->
+          <article class="main-article">
+            <div class="article-content">
+              <div class="content-text" [innerHTML]="post.content"></div>
+            </div>
+
+            <div class="article-tags">
+              <h4><i class="fas fa-tags"></i> الوسوم</h4>
+              <div class="tags-list">
+                @for (tag of post.tags; track tag) {
+                  <span class="tag-item">{{ tag }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="share-section">
+              <h4><i class="fas fa-share-alt"></i> شارك المقال</h4>
+              <div class="share-buttons">
+                <button (click)="shareOnFacebook()" class="share-btn facebook">
+                  <i class="fab fa-facebook-f"></i>
+                </button>
+                <button (click)="shareOnTwitter()" class="share-btn twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button (click)="shareOnLinkedIn()" class="share-btn linkedin">
+                  <i class="fab fa-linkedin-in"></i>
+                </button>
+                <button (click)="copyLink()" class="share-btn link">
+                  <i class="fas fa-link"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="author-bio-section">
+              <div class="author-bio-header">
+                <i class="fas fa-user-circle"></i>
+                <h3>عن الكاتب</h3>
+              </div>
+              <div class="author-bio-content">
+                <img [src]="post.author.avatar" [alt]="post.author.name" />
+                <div class="bio-text">
+                  <h4>{{ post.author.name }}</h4>
+                  <p class="role">{{ post.author.role }}</p>
+                  <p class="bio">{{ post.author.bio }}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sidebar Left -->
+          <aside class="sidebar-left">
+            <div class="sidebar-widget newsletter-widget">
+              <div class="newsletter-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <h3>لا تفوت جديدنا</h3>
+              <p>اشترك لتحصل على أحدث المقالات</p>
+              <form class="newsletter-form" (submit)="subscribeNewsletter($event)">
+                <input type="email" placeholder="بريدك الإلكتروني" required />
+                <button type="submit" class="subscribe-btn">
+                  <i class="fas fa-paper-plane"></i>
+                  اشترك الآن
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Posts -->
+    @if (relatedPosts.length > 0) {
+      <section class="related-posts-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="header-content">
+              <i class="fas fa-bookmark"></i>
+              <h2>مقالات قد تعجبك</h2>
+            </div>
+            <a routerLink="/blog" class="view-all-link">
+              عرض الكل
+              <i class="fas fa-arrow-left"></i>
+            </a>
+          </div>
+
+          <div class="related-posts-grid">
+            @for (relatedPost of relatedPosts; track relatedPost.id) {
+              <div class="related-post-card">
+                <a [routerLink]="['/blog', relatedPost.slug]" class="post-link">
+                  <div class="post-image-wrapper">
+                    <img [src]="relatedPost.image" [alt]="relatedPost.title" />
+                    <span class="category-label">{{ relatedPost.category }}</span>
+                  </div>
+                  
+                  <div class="post-content">
+                    <h3 class="post-title">{{ relatedPost.title }}</h3>
+                    
+                    <div class="post-footer">
+                      <div class="author-mini">
+                        <img [src]="relatedPost.author.avatar" [alt]="relatedPost.author.name" />
+                        <span>{{ relatedPost.author.name }}</span>
+                      </div>
+                      <span class="post-date">
+                        <i class="far fa-calendar"></i>
+                        {{ relatedPost.date }}
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+} @else {
+  <div class="loading-container">
+    <div class="spinner-wrapper">
+      <div class="spinner"></div>
+      <p>جاري تحميل المقالة...</p>
+    </div>
+  </div>
+}
